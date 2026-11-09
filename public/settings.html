@@ -363,6 +363,15 @@
                 padding: 15px;
             }
         }
+        .man { background:#fff; border:1px solid #e2e8f0; border-radius:12px; margin-bottom:10px; overflow:hidden; }
+        .man summary { cursor:pointer; padding:14px 16px; font-weight:700; font-size:15px; list-style:none; display:flex; align-items:center; gap:10px; }
+        .man summary::-webkit-details-marker { display:none; }
+        .man summary i { color:var(--primary); width:20px; text-align:center; }
+        .man summary::after { content:'\f078'; font-family:'Font Awesome 6 Free'; font-weight:900; margin-left:auto; font-size:12px; color:#a0aec0; transition:transform .2s; }
+        .man[open] summary::after { transform:rotate(180deg); }
+        .man[open] summary { border-bottom:1px solid #edf2f7; }
+        .man ol, .man ul { margin:0; padding:14px 20px 16px 38px; font-size:14px; line-height:1.7; color:#4a5568; }
+        .man li { margin-bottom:4px; }
     </style>
 </head>
 
@@ -408,6 +417,9 @@
                 </button>
                 <button class="tab-btn" id="payment-tab" style="display:none;" onclick="switchPanel('payment', this)">
                     <i class="fa-solid fa-qrcode"></i> GCash QR Code
+                </button>
+                <button class="tab-btn" onclick="switchPanel('manual', this)">
+                    <i class="fa-solid fa-book-open"></i> User Manual
                 </button>
                 <button class="tab-btn" style="color: var(--danger); margin-top: 20px;" onclick="confirmLogout()">
                     <i class="fa-solid fa-right-from-bracket"></i> Logout
@@ -480,6 +492,118 @@
                 <div id="qr-status" style="font-size:13px;margin-top:14px;"></div>
             </div>
 
+            <div id="manual-panel" class="settings-panel hidden">
+                <div class="section-title">User Manual</div>
+                <p style="font-size:14px;color:var(--text-light);margin-bottom:16px;">
+                    A quick guide to using Luna's POS. Tap a topic to open it.
+                </p>
+                <input type="text" id="manual-search" placeholder="Search the manual (e.g. receipt, GCash, delete)…" oninput="filterManual()"
+                    style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:16px;font-size:14px;">
+
+                <details class="man" open>
+                    <summary><i class="fa-solid fa-right-to-bracket"></i> 1. Logging in</summary>
+                    <ol>
+                        <li>Open the website and enter your <b>email</b> and <b>password</b>. Choose <b>Admin</b> or <b>Staff</b> at the top of the login form.</li>
+                        <li>You stay logged in on that phone or computer, so you don't need to sign in again every day. Use <b>Settings → Logout</b> on a shared device.</li>
+                        <li>Forgot your password? Tap <b>Reset Password</b> on the login page.</li>
+                    </ol>
+                </details>
+
+                <details class="man">
+                    <summary><i class="fa-solid fa-cash-register"></i> 2. Taking an order (New Order)</summary>
+                    <ol>
+                        <li>Open <b>New Order</b> in the left menu.</li>
+                        <li>Pick a category or use the <b>search bar</b>, then tap a dish to add it to the cart. Tap again to add more.</li>
+                        <li>Items marked <b>OUT OF STOCK</b> can't be added. You can't order more than what is in stock.</li>
+                        <li>Choose <b>Dine-in</b> or <b>Take-out</b>.</li>
+                        <li><b>Discounts:</b> tick <b>Senior/PWD (20%)</b>, or type a coupon code (for example <b>SAVE500</b>) and press <b>Apply</b>. Coupons only work when the order is ₱500 or less.</li>
+                        <li>Check the total, then press <b>Proceed to Payment</b>.</li>
+                        <li>Made a mistake? Press <b>Clear</b> to empty the cart.</li>
+                    </ol>
+                </details>
+
+                <details class="man">
+                    <summary><i class="fa-solid fa-money-bill-wave"></i> 3. Paying with Cash or GCash</summary>
+                    <ol>
+                        <li><b>Cash:</b> choose Cash, collect the money, and the order is saved. Press <b>Start New Transaction</b> for the next customer.</li>
+                        <li><b>GCash:</b> choose GCash. The customer scans the QR code on screen and pays the amount shown.</li>
+                        <li>Type the <b>GCash Reference No.</b> from the customer's phone, then press <b>Payment Received</b>. The reference number is required.</li>
+                        <li>Wrong payment method? Press <b>Change Payment Method</b>.</li>
+                    </ol>
+                </details>
+
+                <details class="man">
+                    <summary><i class="fa-solid fa-qrcode"></i> 4. Changing the GCash QR code</summary>
+                    <ol>
+                        <li>Go to <b>Settings → GCash QR Code</b>.</li>
+                        <li>Press <b>Choose File</b>, pick the new QR picture (PNG, JPG or WEBP), then press <b>Save QR Code</b>.</li>
+                        <li>The New Order screen shows the new QR right away. <b>Use Default</b> brings back the original picture.</li>
+                        <li>Admins can pick one branch or all branches. Staff change their own branch only.</li>
+                    </ol>
+                </details>
+
+                <details class="man">
+                    <summary><i class="fa-solid fa-box"></i> 5. Managing products (Inventory)</summary>
+                    <ol>
+                        <li>Open <b>Inventory</b>. Use the <b>search bar</b> to find a product fast.</li>
+                        <li><b>Add:</b> press <b>+ Add Product</b>, fill in the name, category, price, stock and optional photo, then <b>Save Product</b>.</li>
+                        <li><b>Edit:</b> press the pencil icon to change the price, add stock or replace the photo, then <b>Update Product</b>.</li>
+                        <li><b>Delete:</b> press the trash icon to remove a product you no longer sell.</li>
+                        <li>Stock goes down automatically after every sale. A product shows <b>Low Stock</b> or <b>Out of Stock</b> when it is running out.</li>
+                        <li>A photo you add is shown for the same dish in every branch.</li>
+                    </ol>
+                </details>
+
+                <details class="man">
+                    <summary><i class="fa-solid fa-chart-line"></i> 6. Sales Report</summary>
+                    <ol>
+                        <li>Open <b>Sales Report</b>. Pick a date to see that day's sales. The cards show revenue, orders, discounts and the best dish.</li>
+                        <li>Use the <b>search bar</b> to find an order by reference number, item, type or payment method.</li>
+                        <li><b>Receipt:</b> press the Receipt button on a row to print or save it as PDF.</li>
+                        <li><b>Delete:</b> press the red trash button to remove an order. Its stock is put back and it no longer counts in your sales.</li>
+                        <li><b>Retrieve a deleted order:</b> press the <b>Deleted</b> button at the top to see deleted orders, then press <b>Retrieve</b>. Press <b>Deleted</b> again to go back.</li>
+                    </ol>
+                </details>
+
+                <details class="man">
+                    <summary><i class="fa-solid fa-gauge"></i> 7. Dashboard</summary>
+                    <ol>
+                        <li>The <b>Dashboard</b> shows today's sales, completed orders, low stock and out-of-stock items.</li>
+                        <li>Use the dropdown (<b>Today, Last 7 Days, This Month</b>) or the <b>History</b> date to look at past days.</li>
+                        <li>The charts show your revenue trend and sales by category. The list shows your top-selling items.</li>
+                    </ol>
+                </details>
+
+                <details class="man">
+                    <summary><i class="fa-solid fa-user-shield"></i> 8. Admin page (owners and managers)</summary>
+                    <ol>
+                        <li>Admins see all branches combined, can compare branches, and can switch the branch and date at the top.</li>
+                        <li>The <b>Top Selling</b> card shows the best dish and the <b>Peak Hour</b> card shows the busiest hour of the day.</li>
+                        <li>Use <b>Stats, Sales, Live and Settings</b> in the bottom or side menu to move around.</li>
+                    </ol>
+                </details>
+
+                <details class="man">
+                    <summary><i class="fa-solid fa-gear"></i> 9. Settings: profile, password and theme</summary>
+                    <ol>
+                        <li><b>My Profile:</b> change your name and press <b>Save Changes</b>. Pick an accent color to change how the app looks.</li>
+                        <li><b>Security:</b> enter your current password and a new one, then press <b>Update Password</b>. Use letters, numbers and symbols.</li>
+                    </ol>
+                </details>
+
+                <details class="man">
+                    <summary><i class="fa-solid fa-circle-question"></i> 10. Troubleshooting</summary>
+                    <ul>
+                        <li><b>Page looks old or something is missing:</b> refresh with Ctrl+Shift+R (on a phone, close and reopen the browser).</li>
+                        <li><b>Photos are missing:</b> edit the product in Inventory and add the photo once. It will then show everywhere.</li>
+                        <li><b>Can't add an item:</b> it is probably out of stock. Add stock in Inventory.</li>
+                        <li><b>Sold something by mistake:</b> delete it in the Sales Report. You can retrieve it later from the Deleted view.</li>
+                        <li><b>No internet:</b> wait until it comes back before saving orders, then check the Sales Report to confirm they were saved.</li>
+                    </ul>
+                </details>
+                <div id="manual-empty" style="display:none;color:var(--text-light);font-size:14px;padding:10px 2px;">No matching topic found.</div>
+            </div>
+
             <div id="security-panel" class="settings-panel hidden">
                 <div class="section-title">Change Password</div>
                 <div class="form-group">
@@ -544,6 +668,7 @@
             document.getElementById('store-panel').classList.add('hidden');
             document.getElementById('security-panel').classList.add('hidden');
             document.getElementById('payment-panel').classList.add('hidden');
+            document.getElementById('manual-panel').classList.add('hidden');
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             document.getElementById(panelName + '-panel').classList.remove('hidden');
             btn.classList.add('active');
@@ -574,15 +699,44 @@
             if (f) document.getElementById('qr-preview').src = URL.createObjectURL(f);
         }
         function qrMsg(t, ok) { const e = document.getElementById('qr-status'); e.textContent = t; e.style.color = ok ? '#2f855a' : '#e53e3e'; }
+        // Shrink big phone photos before uploading (keeps the QR sharp, avoids size limits)
+        function shrinkImage(file, maxSide = 900) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                const url = URL.createObjectURL(file);
+                img.onload = () => {
+                    const k = Math.min(1, maxSide / Math.max(img.width, img.height));
+                    if (k === 1 && file.size < 1.5 * 1024 * 1024) { URL.revokeObjectURL(url); return resolve(file); }
+                    const c = document.createElement('canvas');
+                    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+                    const ctx = c.getContext('2d');
+                    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+                    ctx.drawImage(img, 0, 0, c.width, c.height);
+                    URL.revokeObjectURL(url);
+                    c.toBlob(b => resolve(b ? new File([b], 'qr.png', { type: 'image/png' }) : file), 'image/png');
+                };
+                img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+                img.src = url;
+            });
+        }
         async function saveQr() {
-            const f = document.getElementById('qr-file').files[0];
-            if (!f) return qrMsg('Please choose a picture first.', false);
+            const f0 = document.getElementById('qr-file').files[0];
+            if (!f0) return qrMsg('Please choose a picture first.', false);
+            qrMsg('Saving…', true);
+            const f = await shrinkImage(f0);
             const fd = new FormData();
-            fd.append('image', f);
+            fd.append('image', f, f.name || 'qr.png');
             fd.append('branch_id', document.getElementById('qr-branch').value);
-            const r = await fetch('settings.php?action=set_qr', { method: 'POST', body: fd, credentials: 'same-origin' }).then(x => x.json()).catch(() => null);
-            if (r && r.success) { qrMsg('Saved! The POS Terminal now shows this QR code.', true); document.getElementById('qr-file').value = ''; loadQrPreview(); }
-            else qrMsg((r && r.error) || 'Could not save. Try again.', false);
+            try {
+                const resp = await fetch('settings.php?action=set_qr', { method: 'POST', body: fd, credentials: 'same-origin' });
+                const text = await resp.text();
+                let r = null; try { r = JSON.parse(text); } catch (_) {}
+                if (r && r.success) { qrMsg('Saved! The POS Terminal now shows this QR code.', true); document.getElementById('qr-file').value = ''; loadQrPreview(); }
+                else if (r && r.error) qrMsg(r.error, false);
+                else qrMsg('Server problem (code ' + resp.status + '). Make sure api/settings.js and vercel.json were uploaded to GitHub and Vercel finished deploying.', false);
+            } catch (err) {
+                qrMsg('Could not reach the server: ' + err.message, false);
+            }
         }
         async function resetQr() {
             if (!confirm('Go back to the default GCash QR picture?')) return;
@@ -590,6 +744,18 @@
             fd.append('branch_id', document.getElementById('qr-branch').value);
             const r = await fetch('settings.php?action=reset_qr', { method: 'POST', body: fd, credentials: 'same-origin' }).then(x => x.json()).catch(() => null);
             if (r && r.success) { qrMsg('Reset to default.', true); loadQrPreview(); } else qrMsg((r && r.error) || 'Could not reset.', false);
+        }
+
+        function filterManual() {
+            const q = document.getElementById('manual-search').value.trim().toLowerCase();
+            let shown = 0;
+            document.querySelectorAll('#manual-panel .man').forEach(d => {
+                const hit = !q || d.textContent.toLowerCase().includes(q);
+                d.style.display = hit ? '' : 'none';
+                if (q && hit) d.open = true;
+                if (hit) shown++;
+            });
+            document.getElementById('manual-empty').style.display = shown ? 'none' : 'block';
         }
 
         async function loadProfile() {
