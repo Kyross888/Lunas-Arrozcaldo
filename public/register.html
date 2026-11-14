@@ -107,18 +107,12 @@
             </select>
         </div>
 
-        <div class="input-row">
-            <div class="input-group">
-                <label>Account Role</label>
-                <select name="role" required>
-                    <option value="staff">Staff / Cashier</option>
-                    <option value="admin">Administrator</option>
-                </select>
-            </div>
-            <div class="input-group">
-                <label>Employee ID</label>
-                <input type="text" name="employee_id" placeholder="POS-001">
-            </div>
+        <div class="input-group">
+            <label>Account Role</label>
+            <select name="role" required>
+                <option value="staff">Staff / Cashier</option>
+                <option value="admin">Administrator</option>
+            </select>
         </div>
 
         <div class="input-group" id="passwordGroup">
@@ -218,7 +212,6 @@
             password:    this.password.value,
             role:        this.role.value,
             branch:      this.branch.value,
-            employee_id: this.employee_id.value,
             // Pass Google data if the user used Google button
             access_token: googleAccessToken,
             google_id:   googleData ? googleData.sub     : null,
