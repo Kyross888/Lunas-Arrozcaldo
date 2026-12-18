@@ -7,7 +7,7 @@ const { isAdmin, scopedBranchId, assertBranchAccess } = require('../lib/scope');
 const { clean, round2 } = require('../lib/util');
 const { changeStock } = require('../lib/stock');
 
-const CAT_ORDER = ['Breakfast', 'Merienda', 'Burgers And Sandwiches', 'Rice Meal', 'Native', 'Dessert', 'Drinks'];
+const CAT_ORDER = ['Breakfast', 'Merienda', 'Burgers And Sandwiches', 'Rice Meal', 'Native', 'Dessert', 'Drinks', 'Add On'];
 const CATEGORIES = new Set(CAT_ORDER);
 const MIME = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif' };
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
