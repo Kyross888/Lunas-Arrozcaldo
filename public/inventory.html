@@ -403,6 +403,7 @@
                         <option value="Native">Native Specials</option>
                         <option value="Dessert">Desserts</option>
                         <option value="Drinks">Drinks</option>
+                        <option value="Add On">Add On</option>
                     </select>
                 </div>
                 <div class="form-row">
@@ -556,6 +557,8 @@
             fd.append('stock', document.getElementById('prodStock').value);
             if (isAdmin) fd.append('branch_id', document.getElementById('branchSelect').value);
             const imgEl = document.getElementById('prodImage');
+            const hadImage = !!(imgEl && imgEl.files[0]);
+            const savedName = document.getElementById('prodName').value.trim();
             if (imgEl && imgEl.files[0]) {
                 const small = await compressImage(imgEl.files[0]);
                 fd.append('image', small, 'product.jpg');
@@ -570,6 +573,15 @@
                 btn.disabled = false;
 
                 if (res.success) {
+                    // Double-check the photo really reached the database
+                    if (hadImage) {
+                        try {
+                            const chk = await api.products.list({ search: savedName });
+                            const ok = (chk.data || []).some(p => p.name === savedName && p.image_path);
+                            if (!ok) alert('The product was saved, but its PHOTO was not saved. Please open it with the pencil and choose the photo again. If it keeps happening, tell your developer.');
+                            else alert('Saved with photo ✓');
+                        } catch (e) { /* ignore */ }
+                    }
                     closeModal();
                     this.reset();
                     editingId = null;
