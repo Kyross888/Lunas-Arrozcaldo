@@ -520,6 +520,28 @@
             });
         }
 
+        async function compressImage(file) {
+    try {
+        let bmp;
+        if (window.createImageBitmap) {
+            bmp = await createImageBitmap(file);
+        } else {
+            bmp = await new Promise((res, rej) => {
+                const im = new Image();
+                im.onload = () => res(im); im.onerror = rej;
+                im.src = URL.createObjectURL(file);
+            });
+        }
+        const w0 = bmp.width, h0 = bmp.height;
+        const scale = Math.min(1, 800 / Math.max(w0, h0));
+        const c = document.createElement('canvas');
+        c.width = Math.round(w0 * scale); c.height = Math.round(h0 * scale);
+        c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+        const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.8));
+        return blob || file;
+    } catch (e) { return file; }
+}
+
         document.getElementById('productForm').onsubmit = async function(e) {
             e.preventDefault();
             const btn = this.querySelector('.btn-add[type="submit"]');
@@ -534,7 +556,10 @@
             fd.append('stock', document.getElementById('prodStock').value);
             if (isAdmin) fd.append('branch_id', document.getElementById('branchSelect').value);
             const imgEl = document.getElementById('prodImage');
-            if (imgEl && imgEl.files[0]) fd.append('image', imgEl.files[0]);
+            if (imgEl && imgEl.files[0]) {
+                const small = await compressImage(imgEl.files[0]);
+                fd.append('image', small, 'product.jpg');
+            }
 
             try {
                 const res = editingId ?
