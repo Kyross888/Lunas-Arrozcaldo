@@ -362,7 +362,7 @@
                     <option value="7">Calumpang</option>
                     <option value="8">Tagbak</option>
                 </select>
-                <button class="btn-add" onclick="openModal()">+ Add Product</button>
+                <button class="btn-add" onclick="openAddModal()">+ Add Product</button>
             </div>
         </header>
 
@@ -625,11 +625,25 @@
             document.getElementById('productModal').classList.add('show');
         }
 
-        function closeModal() {
+        // Fresh, empty form for a NEW product
+        function openAddModal() {
+            resetProductForm();
+            openModal();
+        }
+
+        function resetProductForm() {
             editingId = null;
-            document.getElementById('productModal').classList.remove('show');
+            const f = document.getElementById('productForm');
+            if (f) f.reset();
+            document.querySelector('.modal-content h3').textContent = 'Add New Product';
+            document.querySelector('.btn-add[type="submit"]').textContent = 'Save Product';
             document.getElementById('currentImgPreview').style.display = 'none';
             document.getElementById('prodImage').value = '';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('show');
+            resetProductForm();
         }
 
         init();
